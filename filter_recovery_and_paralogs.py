@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 
-# for already algined/trimmed test-set. should filter loci and samples by recovery completeness and flag loci with outlier fraction of variable sites as candidate paralogs 
+# for already aligned/trimmed test-set. should filter loci and samples by recovery completeness and flag loci with outlier fraction of variable sites as candidate paralogs 
 # i.e. copy IQR-based logic as HybPhaser's dataset optimization step
 # used instead of HybPiper paralog retrieval (when lacking raw reads/BAM assemblies), this is a just an initial diagnostic
 
 # command: python filter_recovery_and_paralogs.py exon_aligned_trimmed --min_locus_frac 0.2 --min_sample_frac 0.2 --paralog_iqr 1.5
-# produce: keep_loci.txt: genes retained after recovery + candidate-paralog filtering; keep_samples.txt: individuals retained after recovery filtering at those kept loci
+# produce: keep_loci.txt: genes retained after recovery + candidate-paralog filtering & keep_samples.txt: individuals retained after recovery filtering at those kept loci
 
 import argparse
 import glob
