@@ -4,13 +4,13 @@ Population genomics of deep-water octocorals (Gulf of Mexico, Whittard Canyon) f
 
 Scripts are split by role:
 
-- `main_scripts`: the pipeline needed to repeat the analyses
+- `main_scripts`: pipeline needed to repeat the analyses
 - `troubleshooting_scripts`: checks that informed decisions but feed nothing downstream
-- `chumbucket_scripts/retired_scripts`: earlier approaches that were replaced, kept for the record
+- `chumbucket_scripts/retired_scripts`: abandoned scripts/earlier approaches that were replaced, kept for the record
 
 ## `main_scripts`
 
-Run from the project root. Sections and steps are in run order.
+Run from the project root, sections and steps are in run order.
 
 ### Reference and genotyping
 1. `reconstruct_reference.py`: rebuild the missing vendor reference from the assembly and GVCF contig IDs
@@ -31,13 +31,13 @@ Run from the project root. Sections and steps are in run order.
 5. `realign.py`: alignments in one consistent orientation
 6. `gene_sets.py`: gene families, tiers and final focal and control sets
 
-### Deep species analyses
+### Deep-water analyses
 1. `species_tree.sh` / `species_tree.py`: gene trees, ASTRAL and concatenated trees
 2. `fst_dxy.py`: per-gene FST and dxy, focal vs control
 3. `codeml.py`: codeml, deep species
 4. `mk_test.py`: McDonald-Kreitman, deep species
 
-### Shallow species
+### Shallow - still troubleshooting
 1. `shallow_rnaseq.sh`: shallow CDS from RNA-Seq with HybPiper, RNA-editing flags, QC
 2. `shallow_editing.py`: mask RNA-editing clusters, merge shallow and deep fastas
 3. `realign.py`: realign the 9-taxon set
