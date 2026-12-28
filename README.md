@@ -8,7 +8,8 @@ Scripts are split by role:
 - `troubleshooting_scripts`: checks that informed decisions but feed nothing downstream
 - `chumbucket_scripts/retired_scripts`: abandoned scripts/earlier approaches that were replaced, kept for the record
 
-![paramuricea.jpg](images/Asset%201-8.png)
+<img height="240" alt="paramuricea_clip" src="https://github.com/user-attachments/assets/48a37df8-9051-4259-8eb6-7f953e86e9eb" />
+
 
 ## `main_scripts`
 
