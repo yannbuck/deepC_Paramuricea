@@ -8,6 +8,8 @@ Scripts are split by role:
 - `troubleshooting_scripts`: checks that informed decisions but feed nothing downstream
 - `chumbucket_scripts/retired_scripts`: abandoned scripts/earlier approaches that were replaced, kept for the record
 
+![paramuricea.jpg](images/Asset%201-8.png)
+
 ## `main_scripts`
 
 Run from the project root, sections and steps are in run order.
@@ -18,9 +20,9 @@ Run from the project root, sections and steps are in run order.
 
 ### Alignments and locus filtering
 1. `align_trim.sh`: MAFFT and trimAl per locus
-2. `rename_headers.py`: sample, gene and site metadata in every header
+2. `rename_headers.sh`: sample, gene and site metadata in every header
 3. `filter_recovery_and_paralogs.py`: drop low-recovery loci and samples, flag paralogs
-4. `place_loci_on_genome.py`: place every bait locus on jaParBisc1.1
+4. `place_loci_on_genome.py` and `align_to_genome.sh`: place every bait locus on jaParBisc1.1
 5. `clean_loci.py`: drop loci with genome paralogs or discordant hits
 
 ### Samples and paralog checks

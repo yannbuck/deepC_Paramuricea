@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# rename sequence headers in each per-locus FASTA with seqkit (replace st1b, st2b and st1c situation)
-# exons: >Par022 ... to >Par022_GENE_REGION_SITE_DEPTH
-# supercontigs: >Par056 ... to >Par056_SC_GENE
+# rename sequence headers in each per-locus FASTA with seqkit
 
-# command: rename_headers.sh exons exon_aligned_trimmed/ exon_renamed/ metadata_deepc_clean.csv
-# command: rename_headers.sh supercontigs superContigFasta/ supercontigs_with_headers/
+# exons: >Par022 ... to >Par022_GENE_REGION_SITE_DEPTH
+# command: bash rename_headers.sh exons exon_aligned_trimmed/ exon_renamed/ metadata_deepc_clean.csv
+
+# supercontigs: >Par056 ... to >Par056_SC_GENE
+# command: bash rename_headers.sh supercontigs superContigFasta/ supercontigs_with_headers/
 
 # read input from CL
 MODE="$1"
@@ -28,10 +29,10 @@ if [ "$MODE" = "exons" ]; then
     exit 1
   fi
 
-  # make a sample table from the metadata: SAMPLE  REGION_SITE_DEPTH
-  # skip header, remove windows line endings, spaces to "-", add ".0" to whole depths
+  # temporary sample table, removed when the script ends
   kv=$(mktemp)
   trap 'rm -f "$kv"' EXIT
+  # SAMPLE  REGION_SITE_DEPTH from the metadata: skip header, remove windows line endings, spaces to "-", add ".0" to whole depths
   tail -n +2 "$META" | tr -d '\r' | tr ' ' '-' | awk -F';' '{ depth = $7; if (depth !~ /\./) depth = depth ".0"; print $1 "\t" $4 "_" $3 "_" depth }' > "$kv"
   echo "metadata for $(wc -l < "$kv" | tr -d ' ') samples ✅"
 
