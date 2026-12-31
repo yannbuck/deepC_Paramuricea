@@ -8,7 +8,7 @@ Scripts are split by role:
 - `troubleshooting_scripts`: checks that informed decisions but feed nothing downstream
 - `chumbucket_scripts/retired_scripts`: abandoned scripts/earlier approaches that were replaced, kept for the record
 
-![paramuricea.jpg](images/Asset%201-8.png)
+<img height="160" alt="paramuricea" src="images/Asset%201-8.png" />
 
 ## `main_scripts`
 
@@ -27,7 +27,7 @@ Run from the project root, sections and steps are in run order.
 
 ### Samples and paralog checks
 1. `sample_qc.py`: heterozygosity, missingness, clones
-2. `clone_free_bed_outgroup.py`: clone-free SNP set and outgroup choice
+2. `clone_free.sh`: clone-free SNP set (outgroup choice in `troubleshooting_scripts/outgroup_check.py`)
 3. `hdplot.py`: within-species HDplot paralog check
 4. `final_gene_list.py`: final locus list and gene sets
 5. `realign.py`: alignments in one consistent orientation
